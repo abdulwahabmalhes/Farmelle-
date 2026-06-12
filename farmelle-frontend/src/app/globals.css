@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-farmelle-pink: #D8A7B1;
+  --color-farmelle-beige: #E9D8C7;
+  --color-farmelle-white: #F9F7F5;
+  --color-farmelle-gold: #C7A36B;
+  --color-farmelle-taupe: #6E5B52;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--color-farmelle-white);
+  color: var(--color-farmelle-taupe);
+}

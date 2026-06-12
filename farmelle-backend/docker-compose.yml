@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: farmelle_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: farmelle_db
+      MYSQL_USER: farmelle_user
+      MYSQL_PASSWORD: password
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:latest
+    container_name: farmelle_wp
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: farmelle_user
+      WORDPRESS_DB_PASSWORD: password
+      WORDPRESS_DB_NAME: farmelle_db
+    volumes:
+      - wp_data:/var/www/html
+      - ./farmelle-core:/var/www/html/wp-content/plugins/farmelle-core
+    depends_on:
+      - db
+
+volumes:
+  db_data:
+  wp_data:
